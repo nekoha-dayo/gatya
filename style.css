@@ -1,0 +1,303 @@
+html,body {  min-height: 100%;  margin: 0;}
+body {
+    color: #f8f1ff;
+    font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+    background:    linear-gradient(      rgba(5, 0, 10, 0.35),      rgba(5, 0, 10, 0.75)    ),    url("back.jpg") center center / cover no-repeat fixed;
+}
+
+.app {
+    max-width: 1050px;
+    margin: auto;
+    padding: 16px
+}
+
+.panel {
+    background: rgba(8, 3, 18, 0.78);
+    color: #f8f1ff;
+    border: 1px solid rgba(218, 177, 87, 0.55);
+    box-shadow:    0 0 24px rgba(177, 45, 255, 0.28),    inset 0 0 24px rgba(255, 255, 255, 0.04);
+    border-radius: 22px;
+    padding: 18px;
+    margin: 14px 0;
+}
+
+h1 {
+    margin: 0 0 8px;
+    color: #fff4c2;
+    text-shadow:    0 0 8px rgba(255, 60, 190, 0.9),    0 0 18px rgba(178, 70, 255, 0.8),    0 2px 0 #3a1024;
+    letter-spacing: 0.08em;
+}
+
+h2, .question, .small { color: #fff; }
+
+button {
+  color: #fff;
+  background: linear-gradient(135deg, #210016, #b0187a 45%, #5b1dff);
+  border: 1px solid #ffd36a;
+  border-radius: 12px;
+  box-shadow:    0 4px 0 #211426,    0 0 14px rgba(214, 59, 255, 0.5);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button:hover {  filter: brightness(1.15);  transform: translateY(-1px);}button:active {  transform: translateY(2px);  box-shadow:    0 2px 0 #211426,    0 0 10px rgba(214, 59, 255, 0.45);}button:disabled {  opacity: .45;  cursor: not-allowed }
+
+.gachaBtn { background: linear-gradient(135deg,#ff4fa3,#8b2cff); color: white; border: 1px solid #ffd36a; box-shadow: 0 5px 0 #211426, 0 0 18px rgba(255,79,163,0.35); }
+
+select {  color: #fff;  background: rgba(15, 5, 25, 0.9);  border: 1px solid #d6a84f;  border-radius: 10px;  padding: 10px 14px; }
+
+.sub:not(.gachaBtn), .next {
+    color: #fff;
+    background: rgba(15, 5, 25, 0.9);
+    border: 1px solid #d6a84f;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #211426, 0 0 12px rgba(214, 59, 255, 0.35);
+    font-weight: 700;
+    padding: 10px 14px;
+}
+
+.sub:not(.gachaBtn):hover, .next:hover { filter: brightness(1.12); }
+
+/* 小悪魔ガチャボタン */
+.gachaBtn {
+    background: linear-gradient(135deg, #ff4fa3, #8b2cff);
+    color: white;
+    border: 3px solid #2d2230;
+    box-shadow: 0 5px 0 #2d2230, 0 0 14px rgba(255, 79, 163, .45);
+}
+
+.next {
+    display: none;
+    color: #fff;
+}
+
+.question-box,.question,.card {  background: rgba(255, 255, 255, 0.08);  color: #fff;  border: 1px solid rgba(255, 220, 150, 0.28);  border-radius: 16px;  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.45);  padding: 18px;  margin-top: 12px;  white-space: pre-wrap;}
+
+.result {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #2d2230;
+}
+
+.ok { color: #168a3a; }
+.ng { color: #d92754; }
+
+.small { font-size: 13px; color: #fff; }
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+
+.badge { background: #2d2230; color: white; border-radius: 999px; padding: 8px 12px; }
+
+.hidden {
+    display: none
+}
+
+.choiceBtn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 8px 0
+}
+
+.rewardPanel {
+    text-align: center;
+    background: #fff0f8;
+    border-radius: 16px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.rewardImage {
+    width: 100%;
+    max-width: 760px;
+    max-height: 55vh;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+    border-radius: 16px;
+}
+
+/* ==========================================
+   ガチャ演出
+   ========================================== */
+
+@keyframes fadeInZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg) scale(0.3);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 215, 0, 1), 0 0 50px rgba(255, 105, 180, 1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.gacha-animating {
+    animation: fadeInZoom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gacha-spinning {
+    animation: rotate 1.2s ease-out;
+}
+
+.rewardPanel {
+    transition: background-color 0.3s ease;
+}
+
+.rewardPanel.sparkling {
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+/* レアリティ別背景色 */
+.rarity-N {
+    background: linear-gradient(135deg, #f5f5f5, #e0e0e0) !important;
+    border: 3px solid #757575;
+}
+
+.rarity-R {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb) !important;
+    border: 3px solid #1976d2;
+}
+
+.rarity-SR {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7) !important;
+    border: 3px solid #7b1fa2;
+}
+
+.rarity-SSR {
+    background: linear-gradient(135deg, #fff8e1, #ffe082) !important;
+    border: 3px solid #fbc02d;
+}
+
+.rarity-UR {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9) !important;
+    border: 3px solid #388e3c;
+}
+
+.rarity-LR {
+    background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red) !important;
+    border: 3px solid #ff6f00;
+}
+
+.result-large {
+    font-size: 48px !important;
+    font-weight: bold !important;
+    margin: 20px 0 !important;
+    animation: pulse 1s ease-in-out infinite;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+@media(max-width:760px) {
+    .app {
+        padding: 8px;
+    }
+
+    .panel {
+        padding: 14px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    button,
+    select {
+        width: 100%;
+        font-size: 18px;
+        padding: 14px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .controls select {
+        width: 100%;
+    }
+
+    .choiceBtn {
+        width: 100%;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .question {
+        font-size: 18px;
+        padding: 14px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rewardImage {
+        max-width: 100%;
+        max-height: 55vh;
+    }
+}
+
+body {  color: #fff7ee;  background:    linear-gradient(      rgba(5, 0, 12, 0.55),      rgba(5, 0, 12, 0.85)    ),    url("./casino-bg.png") center top / cover no-repeat fixed;}
+
+/* 全体パネルをもっと濃く */
+header,main,.container,.quiz-area {  background: rgba(7, 2, 14, 0.86);  border: 1px solid rgba(214, 168, 79, 0.75);  box-shadow:    0 0 24px rgba(180, 40, 255, 0.35),    inset 0 0 40px rgba(0, 0, 0, 0.65);  backdrop-filter: blur(4px);}
+
+/* タイトルは読みやすく */
+h1 {  color: #fff3b0;  text-shadow:    0 0 6px #ff4fd8,    0 0 14px #b14cff,    0 2px 2px #000;}
+
+/* 問題モードの見出し */
+h2,.mode-title,.question-mode {  color: #fff;  text-shadow:    0 0 8px rgba(255, 80, 210, 0.9),    0 2px 3px #000;}
+
+/* 問題文ボックス */
+.question-box,.question,#questionText {  background: rgba(12, 6, 20, 0.92);  color: #fffaf2;  border: 1px solid rgba(255, 218, 130, 0.5);  text-shadow: 0 1px 2px #000;}
+
+/* 問題番号などの小さい文字 */
+.question-number, #questionNumber { color: #fff !important; }
+.question-number, #questionNumber, p, span, label {  color: #f5e9ff;}
+
+/* ピンクの横バーが明るすぎる場合 */
+.progress,.progress-bar-wrap {  background: rgba(255, 255, 255, 0.16);  border: 1px solid rgba(255, 215, 120, 0.25);}
+.progress-bar {  background: linear-gradient(90deg, #ff3fb7, #8d3cff);  box-shadow: 0 0 12px rgba(255, 60, 210, 0.75);}
+
+html,body {  min-height: 100%;  background-color: #05000c;}
+body::before {  content: "";  position: fixed;  inset: 0;  z-index: -2;  background: url("./casino-bg.png") center top / cover no-repeat;}
+body::after {  content: "";  position: fixed;  inset: 0;  z-index: -1;  background:    radial-gradient(circle at center, rgba(80, 0, 90, 0.15), rgba(0, 0, 0, 0.72)),    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85));}
